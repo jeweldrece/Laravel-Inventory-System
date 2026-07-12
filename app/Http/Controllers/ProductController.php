@@ -246,13 +246,8 @@ $product->refresh();
 // Send low stock email
 if ($product->stock <= $product->minimum_stock) {
 
-    $users = User::all();
-
-    Notification::send(
-        $users,
-        new LowStockNotification($product)
-    );
-
+    Notification::route('mail', 'jeweldrece@gmail.com')
+    ->notify(new LowStockNotification($product));
 }
 
         Transaction::create([
